@@ -37,11 +37,17 @@ window#waybar {
 
 /* Custom modules wrap their label in a non-expanding box (Waybar AIconLabel),
    so the label shrinks to the glyph and sits left. Stretch it to the module
-   width (36px bar - 1px border - 2x4px margin); "align": 0.5 centres the text. */
+   width (36px bar - 1px border - 2x4px margin); "align": 0.5 centres the text.
+   Waybar after 0.16.0 (PR #5365) names the label itself #custom-<name> when the
+   module has no image, so match both the nested and the named label. */
 #custom-cpu_icon label,
 #custom-memory_icon label,
 #custom-updates label,
-#custom-battery label {
+#custom-battery label,
+label#custom-cpu_icon,
+label#custom-memory_icon,
+label#custom-updates,
+label#custom-battery {
   min-width: 27px;
 }
 
