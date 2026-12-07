@@ -180,7 +180,7 @@ Status bar badges: `PREFIX` (yellow) after the prefix, `COPY` (blue) in copy mod
 |---|---|
 | `Prefix c` | New window in the current directory |
 | `Alt+H` / `Alt+L` | Previous / next window |
-| `Alt+Space`, `Prefix Tab` | Last window |
+| `Prefix Tab` | Last window (`Alt+Space` is the keyboard layout switch) |
 | `Alt+1` .. `Alt+9` | Jump to window 1..9 |
 | `Alt+Shift+H` / `Alt+Shift+L` | Move the window left / right |
 | `Prefix ,` | Rename the window (tmux default) |
@@ -317,7 +317,6 @@ tmux binds these without the prefix, so zsh never receives them:
 | `Ctrl+Space` (tmux prefix) | set the mark | `Ctrl+@` is the same key, so it is lost too |
 | `Alt+H` / `Alt+L` | help for the command / run `ls` | `run-help` / `ls` |
 | `Alt+Shift+H` / `Alt+Shift+L` | help for the command / lowercase the word | `run-help` / none |
-| `Alt+Space` | expand history references | `Space` does it too |
 | `Alt+1` .. `Alt+9` | numeric argument | none needed in practice |
 
 ## Neovim
