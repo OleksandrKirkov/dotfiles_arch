@@ -1,5 +1,7 @@
 #!/bin/bash
 
+# sudo pacman -Syu --needed python-openpyxl python-pillow python-lxml pandoc-cli imagemagick tesseract tesseract-data-ukr tesseract-data-eng tesseract-data-osd noto-fonts noto-fonts-cjk noto-fonts-emoji && yay -S --needed ttf-ms-fonts
+
 set -e
 
 cat <<"EOF"
