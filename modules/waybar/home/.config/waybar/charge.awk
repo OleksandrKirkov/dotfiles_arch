@@ -30,5 +30,11 @@ END {
         }
         tooltip = tooltip "\\n" reading(voltage, "V") "\\n" reading(current, "A") "\\n" reading(power, "W")
     }
-    printf "{\"text\":\"Battery\",\"percentage\":%d,\"tooltip\":\"%s\"}\n", capacity + 0, tooltip
+    # Same thresholds as waybar's battery states; a charging battery is never flagged.
+    class = ""
+    if (capacity != "" && status != "Charging" && status != "Full") {
+        if (capacity <= 10) class = "critical"
+        else if (capacity <= 20) class = "warning"
+    }
+    printf "{\"text\":\"Battery\",\"percentage\":%d,\"tooltip\":\"%s\",\"class\":\"%s\"}\n", capacity + 0, tooltip, class
 }
