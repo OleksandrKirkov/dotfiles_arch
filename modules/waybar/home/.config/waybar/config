@@ -18,7 +18,7 @@
     "hyprland/language",
     "bluetooth",
     "network",
-    "battery",
+    "custom/battery",
     "power-profiles-daemon",
     "clock"
   ],
@@ -130,17 +130,24 @@
     "return-type": "json",
     "restart-interval": 10,
     "align": 0.5,
+    "justify": "center",
     "on-click": "~/.local/bin/dotctl menu updates"
   },
   "network": {
+    "interval": 2,
     "format-wifi": "",
-    "format-ethernet": "",
+    "format-ethernet": "󰈀",
     "format-linked": "",
     "format-disconnected": "󰖪",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}",
-    "tooltip-format-ethernet": "{ifname}\n{ipaddr}"
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}\n↓ {bandwidthDownBytes} · ↑ {bandwidthUpBytes}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}\n↓ {bandwidthDownBytes} · ↑ {bandwidthUpBytes}"
   },
-  "battery": {
+  "custom/battery": {
+    "exec": "LC_ALL=C awk -F= -f \"$HOME/.config/waybar/charge.awk\" /sys/class/power_supply/*/uevent",
+    "return-type": "json",
+    "interval": 3,
+    "align": 0.5,
+    "hide-empty-text": true,
     "format": "{icon}",
     "format-icons": [
       "",
@@ -148,12 +155,7 @@
       "",
       "",
       ""
-    ],
-    "tooltip-format": "{capacity}% · {timeTo}",
-    "states": {
-      "warning": 20,
-      "critical": 10
-    }
+    ]
   },
   "power-profiles-daemon": {
     "format": "{icon}",

@@ -128,8 +128,12 @@ How the tools use it:
 | dunst | `alerts` (battery, RAM) | `dotctl-notify.service` → `dotctl notify-alerts` → `notify-send` |
 | rofi `dotctl menu updates` | `updates` | `dotctl bus get` |
 
-Everything else on the bar (battery, network, audio, bluetooth, workspaces) uses waybar's own event-driven
-modules. Every tool keeps working when `dotctld` is down; the bus-backed parts just show nothing.
+Hover over the network icon for current download and upload rates (`↓` / `↑`, in bytes per second),
+not a speed test. Hover over the battery icon for charge level and status. While charging, the tooltip
+also shows battery voltage, current, and power from Linux `power_supply`. If the battery reports power
+and voltage but no current, Waybar's script calculates current as `W / V`. These figures are for the
+battery, not the adapter.
+Every tool keeps working when `dotctld` is down; the bus-backed parts just show nothing.
 
 Tests: `tests/dotctl.sh` (runs in a temporary directory, never touches `~`; builds dotctld, so it needs Go) and
 `go -C daemon test -race ./...`.
